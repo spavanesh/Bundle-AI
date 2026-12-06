@@ -1,0 +1,2121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071c25">
+<title>Bundle AI - Smart Travel Assistant</title>
+
+<style>
+:root {
+  --bg:#071c25;
+  --panel:#102d38;
+  --panel2:#173b47;
+  --text:#f3fbfc;
+  --muted:#a6c0c8;
+  --accent:#36dfbd;
+  --blue:#55b9ff;
+  --danger:#ff7777;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  padding:20px;
+  background:#0d2934;
+  border-bottom:1px solid #28505d;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand {font-size:25px;font-weight:bold;color:var(--accent)}
+.tagline {color:var(--muted);font-size:12px;margin-top:5px}
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px;
+  background:#0b232d;
+}
+nav button {
+  white-space:nowrap;
+  border:1px solid #315462;
+  background:var(--panel);
+  color:white;
+  padding:10px 14px;
+  border-radius:20px;
+  cursor:pointer;
+}
+nav button.active {
+  background:var(--accent);
+  color:#06232a;
+  font-weight:bold;
+}
+main {max-width:1000px;margin:auto;padding:16px}
+.section {display:none}
+.section.active {display:block}
+h2 {color:var(--accent)}
+.card {
+  background:var(--panel);
+  border:1px solid #254b58;
+  border-radius:15px;
+  padding:17px;
+  margin:13px 0;
+}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  margin:7px 0 12px;
+  border-radius:9px;
+  border:1px solid #42616b;
+  background:#071f29;
+  color:white;
+}
+textarea {min-height:90px;resize:vertical}
+.action {
+  background:var(--accent);
+  color:#06232a;
+  border:0;
+  padding:12px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px 0;
+}
+.secondary {
+  background:#245264;
+  color:white;
+}
+.result {
+  white-space:pre-wrap;
+  line-height:1.6;
+  background:#071f29;
+  padding:13px;
+  border-radius:9px;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+.item {
+  padding:10px;
+  margin:7px 0;
+  background:#173b47;
+  border-radius:8px;
+}
+.item input {width:auto;margin-right:10px}
+.small {color:var(--muted);font-size:13px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.stat {
+  font-size:25px;
+  color:var(--accent);
+  font-weight:bold;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">✈ Bundle AI</div>
+  <div class="tagline">Your Smart Travel Companion – Plan. Pack. Explore.</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('home',this)">Home</button>
+  <button onclick="showTab('planner',this)">Trip Planner</button>
+  <button onclick="showTab('packing',this)">Packing</button>
+  <button onclick="showTab('scanner',this)">Photo Scanner</button>
+  <button onclick="showTab('chat',this)">AI Assistant</button>
+  <button onclick="showTab('budget',this)">Budget</button>
+  <button onclick="showTab('safety',this)">Safety</button>
+  <button onclick="showTab('notes',this)">Travel Notes</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <h2>Welcome to Bundle AI</h2>
+  <p>Your all-in-one intelligent travel companion.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="stat">01</div>
+      <b>Smart Planning</b>
+      <p class="small">Create travel plans based on your destination and preferences.</p>
+    </div>
+    <div class="card">
+      <div class="stat">02</div>
+      <b>Smart Packing</b>
+      <p class="small">Organise travel essentials and track packed items.</p>
+    </div>
+    <div class="card">
+      <div class="stat">03</div>
+      <b>Photo Scanner</b>
+      <p class="small">Upload a photo for item identification when AI is connected.</p>
+    </div>
+    <div class="card">
+      <div class="stat">04</div>
+      <b>Travel Assistant</b>
+      <p class="small">Get help with travel questions and preparation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Project Overview</h3>
+    <p>Bundle AI is designed to make travel preparation easier through intelligent planning, item organisation, photo-based item recognition and a conversational travel assistant.</p>
+    <p class="small">Prototype status: Local browser application. AI features require an authorised API connection.</p>
+  </div>
+</section>
+
+<section id="planner" class="section">
+  <h2>Smart Trip Planner</h2>
+  <div class="card">
+    <label>Destination</label>
+    <input id="destination" placeholder="Enter destination">
+    <label>Number of days</label>
+    <input id="days" type="number" min="1" placeholder="Example: 3">
+    <label>Budget (₹)</label>
+    <input id="tripBudget" type="number" min="0" placeholder="Your budget">
+    <label>Travel type</label>
+    <select id="travelType">
+      <option>Family</option>
+      <option>Educational</option>
+      <option>Adventure</option>
+      <option>Solo</option>
+      <option>Business</option>
+    </select>
+    <button class="action" onclick="makePlan()">Create Trip Plan</button>
+    <div id="planResult" class="result">Your travel plan will appear here.</div>
+  </div>
+</section>
+
+<section id="packing" class="section">
+  <h2>Smart Packing Checklist</h2>
+  <div class="card">
+    <input id="newItem" placeholder="Add an item">
+    <button class="action" onclick="addItem()">Add Item</button>
+    <button class="action secondary" onclick="loadDefaults()">Load Travel Essentials</button>
+    <div id="packingList"></div>
+    <p id="packingProgress" class="small"></p>
+  </div>
+</section>
+
+<section id="scanner" class="section">
+  <h2>AI Photo Scanner</h2>
+  <div class="card">
+    <p>Take a photo or select an image of your travel items.</p>
+    <input id="photoInput" type="file" accept="image/*" capture="environment">
+    <img id="photoPreview" style="display:none;width:100%;max-height:280px;object-fit:contain;border-radius:10px">
+    <button class="action" onclick="previewPhoto()">Preview Photo</button>
+    <button class="action secondary" onclick="scanPhoto()">Analyse Photo</button>
+    <div id="scanResult" class="result">Photo analysis requires an AI vision connection.</div>
+  </div>
+</section>
+
+<section id="chat" class="section">
+  <h2>Bundle AI Travel Assistant</h2>
+  <div class="card">
+    <div id="chatHistory" class="result">Hello! I am Bundle AI. Ask me about travel planning, packing or trip preparation.</div>
+    <textarea id="chatInput" placeholder="Ask your travel question..."></textarea>
+    <button class="action" onclick="sendChat()">Send Message</button>
+  </div>
+</section>
+
+<section id="budget" class="section">
+  <h2>Travel Budget Manager</h2>
+  <div class="card">
+    <label>Expense name</label>
+    <input id="expenseName" placeholder="Food, transport, hotel...">
+    <label>Amount (₹)</label>
+    <input id="expenseAmount" type="number" min="0">
+    <button class="action" onclick="addExpense()">Add Expense</button>
+    <div id="expenseList"></div>
+    <h3>Total: ₹<span id="totalExpense">0</span></h3>
+  </div>
+</section>
+
+<section id="safety" class="section">
+  <h2>Travel Safety Assistant</h2>
+  <div class="card">
+    <h3>Before travelling</h3>
+    <ul>
+      <li>Keep important documents secure.</li>
+      <li>Share your itinerary with a trusted person.</li>
+      <li>Check official travel and weather information.</li>
+      <li>Keep emergency contacts accessible.</li>
+      <li>Use trusted transport and accommodation services.</li>
+    </ul>
+    <h3>Emergency information</h3>
+    <p>In India, the unified emergency response number is 112.</p>
+    <p class="small">Check local official guidance for your destination.</p>
+  </div>
+</section>
+
+<section id="notes" class="section">
+  <h2>Travel Notes</h2>
+  <div class="card">
+    <textarea id="travelNotes" placeholder="Write your travel notes here..."></textarea>
+    <button class="action" onclick="saveNotes()">Save Notes</button>
+    <p id="notesStatus" class="small"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Bundle AI | Smart Travel Companion<br>
+  <span class="small">Prototype by S.PAVANESH</span>
+</footer>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function makePlan() {
+  const place = document.getElementById('destination').value.trim();
+  const days = document.getElementById('days').value;
+  const budget = document.getElementById('budgetInput').value;
+  const type = document.getElementById('travelType').value;
+  const output = document.getElementById('planResult');
+
+  if (!place) {
+    output.innerText = 'Please enter your destination.';
+    return;
+  }
+
+  output.innerHTML =
+    '<h3>Your Travel Plan</h3>' +
+    '<p><b>Destination:</b> ' + place + '</p>' +
+    '<p><b>Duration:</b> ' + (days || 'Not specified') + ' days</p>' +
+    '<p><b>Budget:</b> ' + (budget || 'Not specified') + '</p>' +
+    '<p><b>Travel type:</b> ' + (type || 'General') + '</p>' +
+    '<p><b>Suggestion:</b> Research local transport, accommodation, weather and important attractions before travelling.</p>' +
+    '<p>Day 1: Arrival and local exploration</p>' +
+    '<p>Day 2: Visit important attractions</p>' +
+    '<p>Final day: Shopping and return journey</p>';
+}
+
+let packing = JSON.parse(localStorage.getItem('bundlePacking') || '[]');
+
+function renderPacking() {
+  const list = document.getElementById('packingList');
+  if (!list) return;
+
+  list.innerHTML = '';
+  packing.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.innerHTML =
+      '<label><input type="checkbox" ' +
+      (item.done ? 'checked' : '') +
+      ' onchange="togglePacking(' + index + ',this.checked)">' +
+      ' ' + item.name + '</label>' +
+      ' <button onclick="removePacking(' + index + ')">Remove</button>';
+    list.appendChild(row);
+  });
+
+  const done = packing.filter(x => x.done).length;
+  const progress = document.getElementById('packingProgress');
+  if (progress) progress.innerText =
+    done + ' / ' + packing.length + ' items packed';
+  localStorage.setItem('bundlePacking', JSON.stringify(packing));
+}
+
+function addItem() {
+  const input = document.getElementById('newItem');
+  const name = input.value.trim();
+  if (!name) return;
+  packing.push({name: name, done: false});
+  input.value = '';
+  renderPacking();
+}
+
+function togglePacking(index, checked) {
+  packing[index].done = checked;
+  renderPacking();
+}
+
+function removePacking(index) {
+  packing.splice(index, 1);
+  renderPacking();
+}
+
+function loadDefaults() {
+  const defaults = [
+    'Clothes', 'Toothbrush', 'Toothpaste',
+    'Water bottle', 'Phone charger', 'ID card',
+    'Required medicines', 'Travel documents',
+    'Footwear', 'Towel'
+  ];
+
+  defaults.forEach(name => {
+    if (!packing.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+      packing.push({name: name, done: false});
+    }
+  });
+  renderPacking();
+}
+
+function previewPhoto() {
+  const file = document.getElementById('photoInput').files[0];
+  const preview = document.getElementById('photoPreview');
+
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+  document.getElementById('scanResult').innerText =
+    'Photo selected successfully. Ready for analysis.';
+}
+
+function scanPhoto() {
+  const file = document.getElementById('photoInput').files[0];
+  const result = document.getElementById('scanResult');
+
+  if (!file) {
+    result.innerText = 'Please select a photo first.';
+    return;
+  }
+
+  result.innerText =
+    'Photo received successfully. AI image recognition is not connected yet. ' +
+    'A vision AI service is required to identify objects and detect missing items.';
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const history = document.getElementById('chatHistory');
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  const userLine = document.createElement('p');
+  userLine.innerHTML = '<b>You:</b> ' + escapeText(input.value);
+  history.appendChild(userLine);
+
+  let answer =
+    'Please check your travel documents, transport details, accommodation and local weather before travelling.';
+
+  if (question.includes('pack') || question.includes('bag')) {
+    answer = 'Use the Packing section to create a checklist. Check each item before leaving.';
+  } else if (question.includes('budget') || question.includes('money')) {
+    answer = 'Use the Budget section to record expenses and track your spending.';
+  } else if (question.includes('safety') || question.includes('emergency')) {
+    answer = 'Stay in public places, keep emergency contacts available and contact local emergency services if needed.';
+  } else if (question.includes('document') || question.includes('passport')) {
+    answer = 'Check the documents required for your destination. Requirements vary by destination and traveller.';
+  } else if (question.includes('weather')) {
+    answer = 'Check a reliable weather forecast for your destination before travelling.';
+  }
+
+  const reply = document.createElement('p');
+  reply.innerHTML = '<b>Bundle AI:</b> ' + escapeText(answer);
+  history.appendChild(reply);
+  input.value = '';
+}
+
+function escapeText(value) {
+  const div = document.createElement('div');
+  div.textContent = value;
+  return div.innerHTML;
+}
+
+let expenses = JSON.parse(localStorage.getItem('bundleExpenses') || '[]');
+
+function renderExpenses() {
+  const list = document.getElementById('expenseList');
+  if (!list) return;
+
+  list.innerHTML = '';
+  let total = 0;
+
+  expenses.forEach((expense, index) => {
+    total += expense.amount;
+    const row = document.createElement('p');
+    row.textContent = expense.name + ' - ₹' + expense.amount;
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.onclick = () => {
+      expenses.splice(index, 1);
+      renderExpenses();
+    };
+    row.appendChild(remove);
+    list.appendChild(row);
+  });
+
+  document.getElementById('totalExpense').innerText = '₹' + total;
+  localStorage.setItem('bundleExpenses', JSON.stringify(expenses));
+}
+
+function addExpense() {
+  const name = document.getElementById('expenseName').value.trim();
+  const amount = Number(document.getElementById('expenseAmount').value);
+
+  if (!name || !Number.isFinite(amount) || amount <= 0) {
+    alert('Enter a valid expense and amount.');
+    return;
+  }
+
+  expenses.push({name: name, amount: amount});
+  document.getElementById('expenseName').value = '';
+  document.getElementById('expenseAmount').value = '';
+  renderExpenses();
+}
+
+function saveNotes() {
+  const notes = document.getElementById('travelNotes').value;
+  localStorage.setItem('bundleNotes', notes);
+  document.getElementById('notesStatus').innerText = 'Notes saved successfully!';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderPacking();
+  renderExpenses();
+
+  const savedNotes = localStorage.getItem('bundleNotes');
+  if (savedNotes !== null) {
+    document.getElementById('travelNotes').value = savedNotes;
+  }
+});
+</script>
+
+</body>
+</html>
+
+// ======================================
+// BUNDLR AI - ADVANCED DEVELOPMENT
+// ======================================
+
+// 1. SMART TRIP PLANNER
+
+async function makePlan() {
+
+ const place = document.getElementById("destination").value.trim();
+ const days = document.getElementById("days").value;
+ const budget = document.getElementById("tripBudget").value;
+ const type = document.getElementById("travelType").value;
+
+ const output = document.getElementById("planResult");
+
+ if (!place) {
+   output.textContent = "Enter your destination.";
+   return;
+ }
+
+ output.textContent = "Preparing your travel plan...";
+
+ try {
+   const response = await fetch("/api/plan", {
+     method: "POST",
+     headers: {"Content-Type":"application/json"},
+     body: JSON.stringify({
+       destination: place,
+       days: days,
+       budget: budget,
+       travelType: type
+     })
+   });
+
+   if (!response.ok) throw new Error("AI unavailable");
+
+   const data = await response.json();
+   output.textContent = data.answer;
+
+ } catch(error) {
+
+   output.textContent =
+   "YOUR TRAVEL PLAN\n\n" +
+   "Destination: " + place + "\n" +
+   "Duration: " + (days || "Not specified") + " days\n" +
+   "Budget: ₹" + (budget || "Not specified") + "\n" +
+   "Travel Type: " + type + "\n\n" +
+   "Preparation Checklist:\n" +
+   "1. Confirm transport.\n" +
+   "2. Check accommodation.\n" +
+   "3. Check weather.\n" +
+   "4. Prepare travel documents.\n" +
+   "5. Organise your packing list.\n\n" +
+   "AI backend is not connected yet.";
+ }
+}
+
+
+// 2. ADVANCED AI CHATBOT
+
+async function sendChat() {
+
+ const input = document.getElementById("chatInput");
+ const history = document.getElementById("chatHistory");
+
+ const question = input.value.trim();
+
+ if (!question) return;
+
+ const user = document.createElement("p");
+ user.textContent = "You: " + question;
+ history.appendChild(user);
+
+ input.value = "";
+
+ const reply = document.createElement("p");
+ reply.textContent = "BUNDLR AI: Thinking...";
+ history.appendChild(reply);
+
+ try {
+
+   const response = await fetch("/api/chat", {
+     method: "POST",
+     headers: {"Content-Type":"application/json"},
+     body: JSON.stringify({
+       message: question
+     })
+   });
+
+   if (!response.ok) throw new Error("AI unavailable");
+
+   const data = await response.json();
+
+   reply.textContent = "BUNDLR AI: " + data.answer;
+
+ } catch(error) {
+
+   reply.textContent =
+   "BUNDLR AI: I am currently in offline mode. " +
+   "Please use Trip Planner, Packing, Budget and Safety sections. " +
+   "Connect the AI backend to enable intelligent responses.";
+ }
+
+ history.scrollTop = history.scrollHeight;
+}
+
+
+// 3. AI PHOTO ANALYSIS
+
+async function scanPhoto() {
+
+ const file = document.getElementById("photoInput").files[0];
+ const result = document.getElementById("scanResult");
+
+ if (!file) {
+   result.textContent = "Select a photo first.";
+   return;
+ }
+
+ if (!file.type.startsWith("image/")) {
+   result.textContent = "Please select a valid image.";
+   return;
+ }
+
+ if (file.size > 8 * 1024 * 1024) {
+   result.textContent = "Image must be smaller than 8 MB.";
+   return;
+ }
+
+ result.textContent = "Analysing your travel items...";
+
+ try {
+
+   const formData = new FormData();
+   formData.append("image", file);
+
+   const response = await fetch("/api/analyze-image", {
+     method: "POST",
+     body: formData
+   });
+
+   if (!response.ok) throw new Error("Vision AI unavailable");
+
+   const data = await response.json();
+
+   result.textContent = data.answer;
+
+ } catch(error) {
+
+   result.textContent =
+   "PHOTO RECEIVED SUCCESSFULLY.\n\n" +
+   "Planned AI functions:\n" +
+   "1. Identify objects in the photo.\n" +
+   "2. Compare objects with packing checklist.\n" +
+   "3. Detect potentially missing items.\n" +
+   "4. Suggest additional travel essentials.\n\n" +
+   "Vision AI backend is not connected yet.";
+ }
+}
+
+
+// 4. SMART PACKING ANALYSER
+
+function analysePacking() {
+
+ const total = packing.length;
+ const completed = packing.filter(item => item.done).length;
+ const remaining = total - completed;
+
+ let message = "";
+
+ if (total === 0) {
+   message = "Your packing list is empty. Add travel items first.";
+ }
+ else if (remaining === 0) {
+   message = "All checklist items are marked as packed!";
+ }
+ else {
+   message =
+   "PACKING ANALYSIS\n\n" +
+   "Total items: " + total + "\n" +
+   "Packed: " + completed + "\n" +
+   "Remaining: " + remaining + "\n\n" +
+   "Please check the remaining items before departure.";
+ }
+
+ alert(message);
+}
+
+
+// 5. SMART BUDGET ANALYSIS
+
+function analyseBudget() {
+
+ let total = 0;
+
+ expenses.forEach(item => {
+   total += Number(item.amount);
+ });
+
+ const average = expenses.length
+   ? total / expenses.length
+   : 0;
+
+ alert(
+   "BUDGET ANALYSIS\n\n" +
+   "Total expenses: ₹" + total.toFixed(2) + "\n" +
+   "Number of expenses: " + expenses.length + "\n" +
+   "Average expense: ₹" + average.toFixed(2)
+ );
+}
+
+
+// 6. TRAVEL READINESS SCORE
+
+function calculateReadiness() {
+
+ const total = packing.length;
+
+ if (total === 0) {
+   alert("Add packing items to calculate readiness.");
+   return;
+ }
+
+ const packed = packing.filter(item => item.done).length;
+
+ const score = Math.round((packed / total) * 100);
+
+ alert(
+   "TRAVEL READINESS\n\n" +
+   "Your preparation score: " + score + "%\n" +
+   "Completed items: " + packed + "\n" +
+   "Remaining items: " + (total-packed)
+ );
+}
+
+
+// 7. EXPORT PACKING CHECKLIST
+
+function exportPacking() {
+
+ let content = "BUNDLR AI - PACKING CHECKLIST\n\n";
+
+ packing.forEach(item => {
+   content +=
+   (item.done ? "[PACKED] " : "[PENDING] ") +
+   item.name + "\n";
+ });
+
+ const blob = new Blob([content], {
+   type: "text/plain"
+ });
+
+ const url = URL.createObjectURL(blob);
+
+ const link = document.createElement("a");
+ link.href = url;
+ link.download = "BUNDLR_Packing_List.txt";
+ link.click();
+
+ URL.revokeObjectURL(url);
+}
+
+
+// 8. SAVE AND RESTORE TRAVEL DATA
+
+function saveTravelData() {
+
+ const data = {
+   packing: packing,
+   expenses: expenses,
+   notes: document.getElementById("travelNotes").value
+ };
+
+ localStorage.setItem(
+   "bundlrCompleteData",
+   JSON.stringify(data)
+ );
+
+ alert("Travel data saved successfully!");
+}
+
+
+function restoreTravelData() {
+
+ const saved = localStorage.getItem("bundlrCompleteData");
+
+ if (!saved) {
+   alert("No saved travel data found.");
+   return;
+ }
+
+ try {
+
+   const data = JSON.parse(saved);
+
+   packing = Array.isArray(data.packing) ? data.packing : [];
+   expenses = Array.isArray(data.expenses) ? data.expenses : [];
+
+   document.getElementById("travelNotes").value =
+     data.notes || "";
+
+   renderPacking();
+   renderExpenses();
+
+   alert("Travel data restored!");
+
+ } catch(error) {
+   alert("Saved data could not be restored.");
+ }
+}
+
+
+// 9. INITIALISE APPLICATION
+
+window.addEventListener("DOMContentLoaded", function() {
+
+ renderPacking();
+ renderExpenses();
+
+ const savedNotes = localStorage.getItem("bundleNotes");
+
+ if (savedNotes !== null) {
+   document.getElementById("travelNotes").value = savedNotes;
+ }
+
+});
+<button class="action" onclick="analysePacking()">
+Analyse Packing
+</button>
+
+<button class="action secondary" onclick="calculateReadiness()">
+Travel Readiness Score
+</button>
+
+<button class="action secondary" onclick="exportPacking()">
+Export Checklist
+</button><button class="action" onclick="analyseBudget()">
+Analyse My Budget
+</button><button class="action" onclick="saveTravelData()">
+Save Complete Travel Data
+</button>
+
+<button class="action secondary" onclick="restoreTravelData()">
+Restore Travel Data
+</button>
+function makePlan() {
+
+ const place = document.getElementById("destination").value.trim();
+ const days = Number(document.getElementById("days").value);
+ const budget = Number(document.getElementById("tripBudget").value);
+ const type = document.getElementById("travelType").value;
+
+ const date = document.getElementById("travelDate").value;
+ const interest = document.getElementById("travelInterest").value;
+ const travellers = Number(document.getElementById("travellers").value);
+ const requirements = document.getElementById("requirements").value;
+
+ const output = document.getElementById("planResult");
+
+ if (!place || !Number.isInteger(days) || days < 1 || days > 60) {
+   output.textContent = "Enter a valid destination and trip duration.";
+   return;
+ }
+
+ if (!Number.isFinite(budget) || budget < 0 ||
+     !Number.isInteger(travellers) || travellers < 1) {
+   output.textContent = "Enter a valid budget and traveller count.";
+   return;
+ }
+
+ const perPerson = budget / travellers;
+ const perDay = budget / days;
+
+ let plan = "✈ BUNDLR AI - SMART TRIP PLAN\n";
+ plan += "================================\n\n";
+
+ plan += "Destination: " + place + "\n";
+ plan += "Duration: " + days + " days\n";
+ plan += "Travel Type: " + type + "\n";
+ plan += "Interest: " + interest + "\n";
+ plan += "Travellers: " + travellers + "\n";
+ plan += "Travel Date: " + (date || "Not selected") + "\n";
+ plan += "Total Budget: ₹" + budget.toFixed(2) + "\n";
+ plan += "Budget Per Person: ₹" + perPerson.toFixed(2) + "\n";
+ plan += "Budget Per Day: ₹" + perDay.toFixed(2) + "\n\n";
+
+ plan += "DAILY TRAVEL OUTLINE\n";
+ plan += "================================\n";
+
+ for (let i = 1; i <= days; i++) {
+
+   plan += "\nDAY " + i + "\n";
+
+   if (i === 1) {
+     plan += "Arrival, accommodation check-in and local orientation.\n";
+   } else if (i === days) {
+     plan += "Final activities, document check and return preparation.\n";
+   } else {
+     plan += "Explore activities related to " + interest + ".\n";
+     plan += "Check nearby attractions and local transport.\n";
+   }
+ }
+
+ plan += "\nPREPARATION CHECKLIST\n";
+ plan += "================================\n";
+ plan += "1. Confirm transport bookings.\n";
+ plan += "2. Verify accommodation.\n";
+ plan += "3. Check destination weather.\n";
+ plan += "4. Prepare identification documents.\n";
+ plan += "5. Complete packing checklist.\n";
+ plan += "6. Keep emergency contacts ready.\n";
+
+ if (requirements.trim()) {
+   plan += "\nSPECIAL REQUIREMENTS\n";
+   plan += requirements + "\n";
+ }
+
+ plan += "\nNote: This is a generated planning outline, not a verified local itinerary.";
+
+ output.textContent = plan;
+}
+
+
+// SAVE TRIP
+
+function saveTrip() {
+
+ const data = {
+   destination: document.getElementById("destination").value,
+   days: document.getElementById("days").value,
+   budget: document.getElementById("tripBudget").value,
+   date: document.getElementById("travelDate").value,
+   interest: document.getElementById("travelInterest").value,
+   travellers: document.getElementById("travellers").value,
+   requirements: document.getElementById("requirements").value
+ };
+
+ localStorage.setItem("bundlrSavedTrip", JSON.stringify(data));
+
+ alert("Your trip has been saved!");
+}
+
+<div class="card">
+  <h3>Intelligent Packing Recommendations</h3>
+
+  <label>Travel Environment</label>
+  <select id="packingEnvironment">
+    <option value="general">General Travel</option>
+    <option value="cold">Cold Weather</option>
+    <option value="hot">Hot Weather</option>
+    <option value="rainy">Rainy Weather</option>
+    <option value="adventure">Adventure Travel</option>
+    <option value="educational">Educational Trip</option>
+  </select>
+
+  <button class="action" onclick="generatePackingSuggestions()">
+    Generate Smart Suggestions
+  </button>
+
+  <div id="packingSuggestions" class="result">
+    Your recommended items will appear here.
+  </div>
+
+  <button class="action secondary" onclick="addAllSuggestions()">
+    Add All Suggestions
+  </button>
+</div>
+
+<div class="card">
+  <h3>Travel Preparation Dashboard</h3>
+  <div class="stat" id="packingScore">0%</div>
+  <p class="small">Packing completion score</p>
+  <progress id="packingProgressBar" value="0" max="100" style="width:100%"></progress>
+  <p id="packingStatus" class="small">Start packing to calculate your score.</p>
+</div>
+
+// ======================================
+// STAGE 3 - INTELLIGENT PACKING SYSTEM
+// ======================================
+
+let currentSuggestions = [];
+
+const packingDatabase = {
+ general: [
+  "Clothes",
+  "Toothbrush",
+  "Toothpaste",
+  "Water bottle",
+  "Phone charger",
+  "ID card",
+  "Travel documents",
+  "Towel",
+  "Footwear",
+  "Personal hygiene items"
+ ],
+
+ cold: [
+  "Warm jacket",
+  "Sweater",
+  "Gloves",
+  "Woollen socks",
+  "Warm cap",
+  "Comfortable shoes"
+ ],
+
+ hot: [
+  "Light cotton clothes",
+  "Sun hat",
+  "Sunglasses",
+  "Reusable water bottle",
+  "Sun protection",
+  "Light footwear"
+ ],
+
+ rainy: [
+  "Raincoat",
+  "Umbrella",
+  "Waterproof bag",
+  "Extra clothes",
+  "Water-resistant footwear"
+ ],
+
+ adventure: [
+  "Comfortable shoes",
+  "First aid kit",
+  "Water bottle",
+  "Torch",
+  "Extra clothing",
+  "Navigation device"
+ ],
+
+ educational: [
+  "Notebook",
+  "Pens",
+  "Student ID",
+  "Water bottle",
+  "School documents",
+  "Small backpack"
+ ]
+};
+
+
+function generatePackingSuggestions() {
+
+ const environment =
+ document.getElementById("packingEnvironment").value;
+
+ currentSuggestions = packingDatabase[environment] || [];
+
+ const output =
+ document.getElementById("packingSuggestions");
+
+ const missing = currentSuggestions.filter(name =>
+   !packing.some(item =>
+     item.name.toLowerCase() === name.toLowerCase()
+   )
+ );
+
+ if (missing.length === 0) {
+   output.textContent =
+   "All suggested items are already in your checklist.";
+   return;
+ }
+
+ output.textContent =
+ "SMART PACKING RECOMMENDATIONS\n\n" +
+ missing.map((item, index) =>
+   (index + 1) + ". " + item
+ ).join("\n") +
+ "\n\nThese are general suggestions. Review them before packing.";
+}
+
+
+function addAllSuggestions() {
+
+ if (!currentSuggestions.length) {
+   alert("Generate suggestions first.");
+   return;
+ }
+
+ let added = 0;
+
+ currentSuggestions.forEach(name => {
+
+   const exists = packing.some(item =>
+     item.name.toLowerCase() === name.toLowerCase()
+   );
+
+   if (!exists) {
+     packing.push({
+       name: name,
+       done: false
+     });
+     added++;
+   }
+ });
+
+ renderPacking();
+ updatePackingDashboard();
+
+ alert(added + " new items added to your checklist.");
+}
+
+
+function updatePackingDashboard() {
+
+ const total = packing.length;
+
+ const completed =
+ packing.filter(item => item.done).length;
+
+ const score = total
+ ? Math.round((completed / total) * 100)
+ : 0;
+
+ document.getElementById("packingScore").textContent =
+ score + "%";
+
+ document.getElementById("packingProgressBar").value =
+ score;
+
+ document.getElementById("packingStatus").textContent =
+ completed + " of " + total + " items completed.";
+
+}
+
+
+// ======================================
+// AUTOMATIC DASHBOARD UPDATE
+// ======================================
+
+// Call this after packing list changes.
+
+const originalRenderPacking = renderPacking;
+
+renderPacking = function() {
+ originalRenderPacking();
+ updatePackingDashboard();
+};
+
+<div class="card">
+  <h3>Detected Travel Items</h3>
+  <div id="detectedItems" class="result">
+    No objects detected yet.
+  </div>
+
+  <h3>Missing Checklist Items</h3>
+  <div id="missingItems" class="result">
+    Waiting for photo analysis.
+  </div>
+
+  <button class="action secondary" onclick="addDetectedItems()">
+    Add Detected Items to Checklist
+  </button>
+</div>
+
+<div class="card">
+  <h3>My Travel Plans</h3>
+
+  <button class="action" onclick="saveCurrentPlan()">
+    Save Current Plan
+  </button>
+
+  <button class="action secondary" onclick="showTripHistory()">
+    View Saved Plans
+  </button>
+
+  <button class="action secondary" onclick="exportCurrentPlan()">
+    Export Trip Plan
+  </button>
+
+  <div id="tripHistory" class="result">
+    Your saved trips will appear here.
+  </div>
+</div>
+
+// ======================================
+// STAGE 5 - TRIP HISTORY MANAGEMENT
+// ======================================
+
+function saveCurrentPlan() {
+
+ const plan =
+ document.getElementById("planResult").textContent;
+
+ if (!plan || plan.includes("Your travel plan will appear")) {
+   alert("Create a trip plan first.");
+   return;
+ }
+
+ let history = [];
+
+ try {
+   history = JSON.parse(
+     localStorage.getItem("bundlrTripHistory") || "[]"
+   );
+
+   if (!Array.isArray(history)) history = [];
+
+ } catch(error) {
+   history = [];
+ }
+
+ history.push({
+   id: Date.now(),
+   date: new Date().toLocaleString(),
+   plan: plan
+ });
+
+ localStorage.setItem(
+   "bundlrTripHistory",
+   JSON.stringify(history)
+ );
+
+ alert("Trip plan saved successfully!");
+}
+
+
+function showTripHistory() {
+
+ const output =
+ document.getElementById("tripHistory");
+
+ let history = [];
+
+ try {
+   history = JSON.parse(
+     localStorage.getItem("bundlrTripHistory") || "[]"
+   );
+
+   if (!Array.isArray(history)) history = [];
+
+ } catch(error) {
+   history = [];
+ }
+
+ if (!history.length) {
+   output.textContent = "No saved travel plans.";
+   return;
+ }
+
+ output.textContent = history.map((trip, index) =>
+   "TRIP " + (index + 1) +
+   "\nSaved: " + trip.date +
+   "\n" + trip.plan +
+   "\n------------------------"
+ ).join("\n");
+}
+
+
+function exportCurrentPlan() {
+
+ const plan =
+ document.getElementById("planResult").textContent;
+
+ if (!plan || plan.includes("Your travel plan will appear")) {
+   alert("Create a trip plan first.");
+   return;
+ }
+
+ const blob = new Blob(
+   [plan],
+   {type: "text/plain;charset=utf-8"}
+ );
+
+ const url = URL.createObjectURL(blob);
+
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = "BUNDLR_AI_Travel_Plan.txt";
+
+ link.click();
+
+ URL.revokeObjectURL(url);
+}
+
+<div class="card">
+  <h3>Suggested Questions</h3>
+
+  <button class="action secondary" onclick="askQuick('What should I pack?')">
+    Packing List
+  </button>
+
+  <button class="action secondary" onclick="askQuick('What documents do I need?')">
+    Travel Documents
+  </button>
+
+  <button class="action secondary" onclick="askQuick('How can I stay safe?')">
+    Travel Safety
+  </button>
+
+  <button class="action secondary" onclick="askQuick('How can I manage my budget?')">
+    Budget Help
+  </button>
+
+  <button class="action secondary" onclick="askQuick('What should I do if my flight is delayed?')">
+    Flight Help
+  </button>
+
+  <p class="small">
+    Temporary offline FAQ assistant. Select a question or type your own.
+  </p>
+</div>
+
+// ==========================================
+// BUNDLR AI - SMART FAQ CHATBOT
+// 40 TRAVEL QUESTIONS AND ANSWERS
+// ==========================================
+
+const travelFAQs = [
+
+{
+ keys:["pack","packing","bag","luggage","what should i carry"],
+ answer:"For your trip, consider packing clothes, toiletries, water bottle, phone charger, identification, travel documents, comfortable footwear and necessary personal items."
+},
+
+{
+ keys:["document","documents","papers","id card"],
+ answer:"Carry the identification and travel documents required for your journey. Keep tickets, booking confirmations and emergency contacts accessible."
+},
+
+{
+ keys:["passport","passport required"],
+ answer:"A passport is generally required for international travel. Domestic travel within India usually requires accepted identification rather than a passport."
+},
+
+{
+ keys:["visa","visa required"],
+ answer:"Visa requirements depend on your nationality and destination. Check the destination country's official immigration website before travelling."
+},
+
+{
+ keys:["flight","airplane","airport","boarding"],
+ answer:"Reach the airport with enough time, complete check-in, keep your boarding pass and identification ready, and follow airport security instructions."
+},
+
+{
+ keys:["train","railway","rail"],
+ answer:"Check your train number, departure station, platform and departure time. Keep your ticket and identification accessible."
+},
+
+{
+ keys:["bus","bus travel"],
+ answer:"Confirm the bus operator, boarding point, departure time and destination. Keep your ticket and essential belongings secure."
+},
+
+{
+ keys:["hotel","accommodation","room"],
+ answer:"Before booking accommodation, compare location, facilities, reviews, safety, cancellation conditions and total price."
+},
+
+{
+ keys:["check in","checkin","check-in"],
+ answer:"Check the accommodation's check-in time and required identification. Keep your booking confirmation ready."
+},
+
+{
+ keys:["luggage weight","baggage weight","weight limit"],
+ answer:"Baggage limits depend on the airline or transport operator and ticket type. Check the official baggage policy before travelling."
+},
+
+{
+ keys:["liquid","liquids","shampoo"],
+ answer:"Liquid restrictions vary by transport security rules. Check your airline and airport's official guidance before packing liquids."
+},
+
+{
+ keys:["charger","charging","phone charger"],
+ answer:"Carry a compatible phone charger and cable. Keep them in an accessible part of your travel bag."
+},
+
+{
+ keys:["power bank","powerbank"],
+ answer:"Check your airline's power-bank capacity and carriage rules. Power banks are generally required in cabin baggage, not checked baggage."
+},
+
+{
+ keys:["medicine","medicines","tablet"],
+ answer:"Carry necessary medicines in their original packaging where possible. Check any prescription or transport requirements that apply."
+},
+
+{
+ keys:["first aid","first-aid","medical kit"],
+ answer:"A basic first-aid kit may include suitable bandages, antiseptic supplies and commonly needed personal medical items."
+},
+
+{
+ keys:["water","hydration","drinking water"],
+ answer:"Carry drinking water and stay hydrated during your journey. Follow local drinking-water safety guidance."
+},
+
+{
+ keys:["weather","rain","temperature"],
+ answer:"Check a reliable weather forecast for your destination and travel dates. Pack suitable clothing based on the expected conditions."
+},
+
+{
+ keys:["budget","money","expenses","spending"],
+ answer:"Create a travel budget for transport, accommodation, food, local travel, activities and emergency expenses. Track spending during your trip."
+},
+
+{
+ keys:["currency","exchange","foreign money"],
+ answer:"Check the official exchange rate and applicable fees before exchanging money. Use authorised currency exchange services."
+},
+
+{
+ keys:["safety","safe","travel safely"],
+ answer:"Use trusted transport and accommodation, keep your belongings secure, share your itinerary with a trusted person and follow local guidance."
+},
+
+{
+ keys:["emergency","112","emergency number"],
+ answer:"In India, 112 is the unified emergency response number. Contact local emergency services when urgent assistance is needed."
+},
+
+{
+ keys:["lost phone","phone lost","missing phone"],
+ answer:"If your phone is lost, inform a trusted person, contact your mobile service provider and use official device-security tools to protect your accounts."
+},
+
+{
+ keys:["lost passport","passport lost"],
+ answer:"If your passport is lost abroad, contact your country's embassy or consulate and follow its official replacement procedure."
+},
+
+{
+ keys:["children","child","kids"],
+ answer:"When travelling with children, carry their necessary documents, medicines, snacks and emergency contact details. Supervise them throughout the journey."
+},
+
+{
+ keys:["elderly","senior citizen","old people"],
+ answer:"Plan suitable rest breaks, accessible accommodation, comfortable transport and necessary personal medical supplies when travelling with older adults."
+},
+
+{
+ keys:["solo","alone","single traveller"],
+ answer:"For solo travel, share your itinerary with someone you trust, choose reliable accommodation and keep emergency contacts accessible."
+},
+
+{
+ keys:["family","family trip"],
+ answer:"For a family trip, plan activities suitable for everyone, organise essential documents and prepare a shared packing checklist."
+},
+
+{
+ keys:["food","eating","restaurant"],
+ answer:"Check food hygiene, restaurant reviews and local food options. Consider your dietary requirements when choosing meals."
+},
+
+{
+ keys:["allergy","allergies","allergic"],
+ answer:"If you have food or medicine allergies, check ingredients carefully, carry relevant medical information and inform appropriate service providers."
+},
+
+{
+ keys:["transport","local transport","taxi","cab"],
+ answer:"Compare available public transport and authorised taxi services. Confirm the fare and destination before starting your journey."
+},
+
+{
+ keys:["map","navigation","direction","directions"],
+ answer:"Use a trusted navigation application, check the route before departure and consider saving offline maps when available."
+},
+
+{
+ keys:["itinerary","schedule","daily plan"],
+ answer:"An itinerary should include travel times, activities, accommodation, meal breaks and enough flexibility for unexpected changes."
+},
+
+{
+ keys:["delay","delayed","late flight","late train"],
+ answer:"Check the latest status through the official airline or railway service. Contact the operator about available assistance and revised arrangements."
+},
+
+{
+ keys:["cancel","cancellation","cancel ticket"],
+ answer:"Cancellation rules depend on your booking provider and ticket type. Review the official cancellation policy and refund conditions."
+},
+
+{
+ keys:["insurance","travel insurance"],
+ answer:"Travel insurance may cover eligible medical emergencies, cancellations or baggage problems depending on the policy. Read the coverage and exclusions carefully."
+},
+
+{
+ keys:["environment","eco travel","sustainable"],
+ answer:"Reduce travel waste, carry reusable items, avoid littering and respect local communities and natural environments."
+},
+
+{
+ keys:["language","communication","translation"],
+ answer:"Learn a few useful local phrases and use a trusted translation application when communication becomes difficult."
+},
+
+{
+ keys:["photo scanner","photo scan","identify object","object recognition"],
+ answer:"Use the BUNDLR AI Photo Scanner to upload an image. The demonstration model can identify selected common objects when its vision model is connected."
+},
+
+{
+ keys:["bundle ai","bundlr ai","what can you do","your features"],
+ answer:"BUNDLR AI is a smart travel companion designed to help with trip planning, packing, photo-based object recognition, travel questions, budget tracking and travel preparation."
+},
+
+{
+ keys:["thank you","thanks","thank"],
+ answer:"You're welcome! BUNDLR AI is here to help make your travel preparation easier."
+}
+
+];
+
+
+// FIND THE BEST MATCH
+
+function getTravelAnswer(question) {
+
+ const q = question.toLowerCase().trim();
+
+ let bestMatch = null;
+ let bestScore = 0;
+
+ travelFAQs.forEach(item => {
+
+   let score = 0;
+
+   item.keys.forEach(keyword => {
+
+     if (q.includes(keyword.toLowerCase())) {
+       score = Math.max(score, keyword.length);
+     }
+
+   });
+
+   if (score > bestScore) {
+     bestScore = score;
+     bestMatch = item;
+   }
+
+ });
+
+ if (bestMatch) {
+   return bestMatch.answer;
+ }
+
+ return "I can currently answer questions about packing, travel documents, flights, trains, hotels, safety, budget, weather and other common travel topics. Please try asking in a different way.";
+}
+
+
+// CHAT MESSAGE HANDLER
+
+function sendChat() {
+
+ const input = document.getElementById("chatInput");
+ const history = document.getElementById("chatHistory");
+
+ const question = input.value.trim();
+
+ if (!question) return;
+
+ const userMessage = document.createElement("p");
+ userMessage.textContent = "You: " + question;
+
+ history.appendChild(userMessage);
+
+ const answer = getTravelAnswer(question);
+
+ const botMessage = document.createElement("p");
+ botMessage.textContent = "BUNDLR AI: " + answer;
+
+ history.appendChild(botMessage);
+
+ input.value = "";
+
+ history.scrollTop = history.scrollHeight;
+
+}
+
+
+// QUICK QUESTIONS
+
+function askQuick(question) {
+
+ document.getElementById("chatInput").value = question;
+
+ sendChat();
+
+}
+
+<div class="card">
+  <h3>Live Object Recognition</h3>
+
+  <p class="small">
+    Upload an image containing travel items.
+    The AI model will identify supported objects.
+  </p>
+
+  <button class="action" onclick="detectObjects()">
+    Start Object Detection
+  </button>
+
+  <div id="modelStatus" class="result">
+    AI model is waiting to load.
+  </div>
+
+  <div id="objectResults" class="result">
+    Detected objects will appear here.
+  </div>
+
+  <button class="action secondary"
+          onclick="addRecognizedObjectsToPacking()">
+    Add Detected Objects to Packing
+  </button>
+</div>
+.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+// ==========================================
+// BUNDLR AI - OBJECT RECOGNITION ENGINE
+// COCO-SSD + TENSORFLOW.JS
+// ==========================================
+
+let bundlrVisionModel = null;
+let recognizedObjectNames = [];
+
+const supportedTravelObjects = [
+ "backpack",
+ "handbag",
+ "suitcase",
+ "bottle",
+ "cup",
+ "cell phone",
+ "laptop",
+ "book",
+ "umbrella",
+ "bowl"
+];
+
+
+// LOAD AI MODEL
+
+async function loadBundlrVision() {
+
+ const status = document.getElementById("modelStatus");
+
+ if (bundlrVisionModel) {
+   return true;
+ }
+
+ if (typeof cocoSsd === "undefined") {
+   status.textContent =
+   "AI libraries not loaded. Check your internet connection.";
+   return false;
+ }
+
+ status.textContent = "Loading object recognition model...";
+
+ try {
+
+   bundlrVisionModel = await cocoSsd.load();
+
+   status.textContent =
+   "BUNDLR AI Vision Model Loaded Successfully!";
+
+   return true;
+
+ } catch(error) {
+
+   status.textContent =
+   "Model loading failed. Please refresh and try again.";
+
+   return false;
+ }
+}
+
+
+// DETECT OBJECTS
+
+async function detectObjects() {
+
+ const file =
+ document.getElementById("photoInput").files[0];
+
+ const status =
+ document.getElementById("modelStatus");
+
+ const output =
+ document.getElementById("objectResults");
+
+ const image =
+ document.getElementById("photoPreview");
+
+ const canvas =
+ document.getElementById("objectCanvas");
+
+ if (!file) {
+   output.textContent = "Please upload a photo first.";
+   return;
+ }
+
+ if (!file.type.startsWith("image/")) {
+   output.textContent = "Please select a valid image.";
+   return;
+ }
+
+ if (file.size > 8 * 1024 * 1024) {
+   output.textContent = "Image must be smaller than 8 MB.";
+   return;
+ }
+
+ status.textContent = "Preparing AI vision model...";
+ output.textContent = "Please wait...";
+
+ const loaded = await loadBundlrVision();
+
+ if (!loaded) return;
+
+ try {
+
+   image.src = URL.createObjectURL(file);
+   image.style.display = "block";
+
+   await image.decode();
+
+   const predictions =
+   await bundlrVisionModel.detect(image);
+
+   recognizedObjectNames = [];
+
+   canvas.width = image.naturalWidth;
+   canvas.height = image.naturalHeight;
+   canvas.style.display = "block";
+
+   const ctx = canvas.getContext("2d");
+
+   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+   predictions.forEach(prediction => {
+
+     if (
+       supportedTravelObjects.includes(prediction.class) &&
+       prediction.score >= 0.35
+     ) {
+
+       recognizedObjectNames.push({
+         name: prediction.class,
+         confidence: prediction.score
+       });
+
+       const [x, y, width, height] = prediction.bbox;
+
+       ctx.strokeStyle = "#36dfbd";
+       ctx.lineWidth = Math.max(3, canvas.width / 250);
+
+       ctx.strokeRect(x, y, width, height);
+
+       const label =
+       prediction.class + " " +
+       Math.round(prediction.score * 100) + "%";
+
+       ctx.font =
+       Math.max(14, canvas.width / 45) + "px Arial";
+
+       const textWidth = ctx.measureText(label).width;
+
+       ctx.fillStyle = "#36dfbd";
+
+       ctx.fillRect(
+         x,
+         Math.max(0, y - 25),
+         textWidth + 10,
+         25
+       );
+
+       ctx.fillStyle = "#06232a";
+
+       ctx.fillText(
+         label,
+         x + 5,
+         Math.max(18, y - 7)
+       );
+     }
+
+   });
+
+
+   if (recognizedObjectNames.length === 0) {
+
+     output.textContent =
+     "No supported travel objects were confidently detected.\n\n" +
+     "Try a clear image with visible objects.";
+
+   } else {
+
+     output.textContent =
+     "BUNDLR AI - DETECTION REPORT\n\n" +
+     recognizedObjectNames.map((item, index) =>
+       (index + 1) + ". " +
+       item.name.toUpperCase() +
+       " - " +
+       Math.round(item.confidence * 100) +
+       "% confidence"
+     ).join("\n") +
+     "\n\nTotal detected objects: " +
+     recognizedObjectNames.length;
+
+   }
+
+   status.textContent =
+   "Object detection completed successfully.";
+
+ } catch(error) {
+
+   status.textContent =
+   "Image analysis failed. Please try another image.";
+
+   output.textContent = String(error.message);
+
+ }
+}
+
+
+// ADD RECOGNISED OBJECTS TO CHECKLIST
+
+function addRecognizedObjectsToPacking() {
+
+ if (!recognizedObjectNames.length) {
+   alert("Detect objects first.");
+   return;
+ }
+
+ let added = 0;
+
+ recognizedObjectNames.forEach(object => {
+
+   const exists = packing.some(item =>
+     item.name.toLowerCase() === object.name.toLowerCase()
+   );
+
+   if (!exists) {
+
+     packing.push({
+       name: object.name,
+       done: false
+     });
+
+     added++;
+   }
+
+ });
+
+ renderPacking();
+
+ alert(
+   added + " detected objects added to your packing checklist. " +
+   "Please verify and mark packed items manually."
+ );
+}
+<canvas id="objectCanvas"
+style="display:none;width:100%;height:auto;border-radius:10px">
+</canvas>
+<div class="card">
+  <h3>Bundle AI - Final Tools</h3>
+  <p class="small">Save your trip and manage your travel data.</p>
+
+  <button class="action" onclick="saveCurrentPlan()">
+    Save Current Trip
+  </button>
+
+  <button class="action secondary" onclick="showTripHistory()">
+    View Trip History
+  </button>
+
+  <button class="action secondary" onclick="exportBundleBackup()">
+    Export My Data
+  </button>
+
+  <button class="action secondary" onclick="clearChatHistory()">
+    Clear Chat
+  </button>
+
+  <div id="tripHistoryOutput" class="result">
+    Your saved trips will appear here.
+  </div>
+  <p id="backupStatus" class="small"></p>
+</div>
+
+<h3 id="budgetSummary">Budget summary will appear here.</h3>
+
+// =================================
+// BUNDLE AI - FINAL FEATURES
+// =================================
+
+// 1. SAVE CURRENT TRIP
+function saveCurrentPlan() {
+  const destination =
+    document.getElementById('destination').value.trim();
+
+  const days =
+    document.getElementById('days').value;
+
+  const budget =
+    document.getElementById('tripBudget').value;
+
+  const travelType =
+    document.getElementById('travelType').value;
+
+  if (!destination) {
+    alert('Please enter a destination first.');
+    return;
+  }
+
+  let history = JSON.parse(
+    localStorage.getItem('bundleTripHistory') || '[]'
+  );
+
+  history.push({
+    destination: destination,
+    days: days,
+    budget: budget,
+    type: travelType,
+    date: new Date().toLocaleString()
+  });
+
+  localStorage.setItem(
+    'bundleTripHistory',
+    JSON.stringify(history)
+  );
+
+  alert('Your trip has been saved!');
+  showTripHistory();
+}
+
+
+// 2. VIEW TRIP HISTORY
+function showTripHistory() {
+  const output =
+    document.getElementById('tripHistoryOutput');
+
+  if (!output) return;
+
+  const history = JSON.parse(
+    localStorage.getItem('bundleTripHistory') || '[]'
+  );
+
+  if (history.length === 0) {
+    output.textContent = 'No saved trips yet.';
+    return;
+  }
+
+  output.textContent = '';
+
+  history.slice().reverse().forEach((trip, index) => {
+    const card = document.createElement('div');
+    card.className = 'item';
+
+    const title = document.createElement('b');
+    title.textContent =
+      (index + 1) + '. ' + trip.destination;
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Days: ' + (trip.days || 'Not specified') +
+      ' | Budget: ₹' + (trip.budget || 'Not specified') +
+      ' | Type: ' + trip.type +
+      ' | Saved: ' + trip.date;
+
+    card.appendChild(title);
+    card.appendChild(details);
+    output.appendChild(card);
+  });
+}
+
+
+// 3. BUDGET SUMMARY
+function updateBudgetSummary() {
+  const summary =
+    document.getElementById('budgetSummary');
+
+  if (!summary) return;
+
+  const limit = Number(
+    document.getElementById('tripBudget')?.value || 0
+  );
+
+  const spent = expenses.reduce(
+    (total, item) => total + Number(item.amount),
+    0
+  );
+
+  if (limit <= 0) {
+    summary.textContent =
+      'Enter a trip budget in Trip Planner to see your remaining budget. Total spent: ₹' +
+      spent;
+    return;
+  }
+
+  const remaining = limit - spent;
+
+  summary.textContent =
+    'Trip Budget: ₹' + limit +
+    ' | Spent: ₹' + spent +
+    ' | Remaining: ₹' + remaining;
+}
+
+
+// 4. EXPORT ALL APP DATA
+function exportBundleBackup() {
+  const backup = {
+    app: 'Bundle AI',
+    exportedAt: new Date().toISOString(),
+
+    packing: JSON.parse(
+      localStorage.getItem('bundlePacking') || '[]'
+    ),
+
+    expenses: JSON.parse(
+      localStorage.getItem('bundleExpenses') || '[]'
+    ),
+
+    notes: localStorage.getItem('bundleNotes') || '',
+
+    tripHistory: JSON.parse(
+      localStorage.getItem('bundleTripHistory') || '[]'
+    )
+  };
+
+  const file = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: 'application/json' }
+  );
+
+  const url = URL.createObjectURL(file);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'BundleAI-Travel-Backup.json';
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  document.getElementById('backupStatus').textContent =
+    'Your Bundle AI backup has been exported.';
+}
+
+
+// 5. CLEAR CHAT HISTORY
+function clearChatHistory() {
+  const history =
+    document.getElementById('chatHistory');
+
+  if (!history) return;
+
+  if (confirm('Clear the chat conversation?')) {
+    history.textContent =
+      'Hello! I am Bundle AI. Ask me a travel question.';
+  }
+}
+
+
+// 6. REFRESH BUDGET AFTER EXPENSE CHANGES
+const oldRenderExpenses = renderExpenses;
+
+renderExpenses = function() {
+  oldRenderExpenses();
+  updateBudgetSummary();
+};
+
+
+// 7. LOAD SAVED TRIP HISTORY
+window.addEventListener('DOMContentLoaded', () => {
+  showTripHistory();
+  updateBudgetSummary();
+});
+
+</script>
+
+</body>
+</html>
+
+<script>
+
+// உன்னுடைய பழைய JavaScript code
+
+// Chatbot code
+
+// Object Detection JavaScript code
+
+// Final Features JavaScript code
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+</body>
+</html>
+
+<script>
+
+// உன்னுடைய பழைய JavaScript code
+
+// Chatbot code
+
+// Object Detection JavaScript code
+
+// Final Features JavaScript code
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+</body>
+</html>
